@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaibhav Shivade — Coding, Psychology &amp; Student Learner</title>
+  <meta
+    name="description"
+    content="Portfolio of Vaibhav Shivade — Decoding Systems. Understanding Minds. Student builder exploring programming, psychology, and 3D web design."
+  />
+
+  <!-- Fonts: Onest (weights 100-900) + Syne (Bold Signature) + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@200;300;400;500;600;700;800;900&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css?v=18" />
+</head>
+<body class="is-loading">
+  <!-- =====================================================================
+       PRELOADER CURTAIN (6 Stacked Tactile Pills + "OPENING UP THE WORK")
+       ===================================================================== -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader__glow"></div>
+
+    <div class="preloader__top">
+      <span><strong>Vaibhav Shivade</strong> · Portfolio</span>
+      <span>Coding · Psychology · 3D Web · STEM</span>
+    </div>
+
+    <div class="preloader__stack">
+      <div class="stack-pill stack-pill--1">Vaibhav Shivade</div>
+      <div class="stack-pill stack-pill--2">Coding &amp; Tech</div>
+      <div class="stack-pill stack-pill--3">Psychology</div>
+      <div class="stack-pill stack-pill--4">3D &amp; Web UI</div>
+      <div class="stack-pill stack-pill--5">Physics &amp; Math</div>
+      <div class="stack-pill stack-pill--6">Student Learner</div>
+    </div>
+
+    <div class="preloader__bottom">
+      <div class="preloader__counter-wrap">
+        <span class="preloader__label mono">OPENING UP THE WORK</span>
+        <div class="preloader__number" id="preloader-percent">000</div>
+      </div>
+      <div class="preloader__bar">
+        <div class="preloader__progress" id="preloader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Scroll-Driven 3D Morph Canvas (Neural Mind -> Code Lattice) -->
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
+
+  <!-- Hanging Natural Physics Dark Mode Pull-Cord (Far Right Edge) -->
+  <button
+    class="pull-cord"
+    id="pull-cord"
+    type="button"
+    role="switch"
+    aria-checked="false"
+    aria-label="Dark mode (pull the cord)"
+    title="Pull or drag down to switch Light / Dark mode"
+  ></button>
+
+  <!-- =====================================================================
+       STICKY HEADER (Inline Nav on Hero -> Compact Menu Chip on Scroll)
+       ===================================================================== -->
+  <header class="hdr" id="site-header">
+    <div class="hdr__left">
+      <nav class="hdr__nav" aria-label="Primary">
+        <a href="#hero" class="hdr__link is-active" data-nav="hero">Home</a>
+        <a href="#works" class="hdr__link" data-nav="works">Behind the Doors</a>
+        <a href="#matrix" class="hdr__link" data-nav="matrix">Knowledge</a>
+        <a href="#projects" class="hdr__link" data-nav="projects">Projects</a>
+        <a href="#story" class="hdr__link" data-nav="story">My story</a>
+        <a href="#connect" class="hdr__link" data-nav="connect">Connect</a>
+      </nav>
+
+      <button
+        class="hdr__menu-chip"
+        id="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span class="hdr__burger" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span>MENU</span>
+      </button>
+    </div>
+
+    <div class="hdr__right">
+      <div class="time-pill" aria-label="Local time">
+        <span class="time-pill__muted">Local time</span>
+        <strong id="live-time">--:--</strong>
+        <span class="time-pill__dot">·</span>
+        <span class="time-pill__muted" id="live-date">--</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Screen Menu Dialog -->
+  <div class="menu-dialog" id="mobile-nav" role="dialog" aria-modal="true" aria-label="Menu" aria-hidden="true">
+    <div class="menu-dialog__top">
+      <span class="menu-dialog__brand">✦ Vaibhav</span>
+      <button class="menu-dialog__close" id="menu-close" type="button">✕ CLOSE</button>
+    </div>
+
+    <nav class="menu-dialog__list" aria-label="Full Menu">
+      <a href="#hero" class="menu-dialog__item"><span>01</span><strong>Home</strong></a>
+      <a href="#works" class="menu-dialog__item"><span>02</span><strong>Behind the Doors</strong></a>
+      <a href="#matrix" class="menu-dialog__item"><span>03</span><strong>Skills &amp; Knowledge</strong></a>
+      <a href="#projects" class="menu-dialog__item"><span>04</span><strong>Projects &amp; Lab</strong></a>
+      <a href="#story" class="menu-dialog__item"><span>05</span><strong>My story</strong></a>
+      <a href="#connect" class="menu-dialog__item"><span>06</span><strong>Connect</strong></a>
+    </nav>
+
+    <div class="menu-dialog__bot">
+      <span class="mono" id="menu-time">LOCAL TIME · --:--</span>
+      <button type="button" class="menu-dialog__connect mono" data-open-connect>LET'S CONNECT →</button>
+    </div>
+  </div>
+
+  <!-- Floating Back-to-Top Circular Progress Ring -->
+  <a href="#hero" class="totop" id="totop" aria-label="Back to top">
+    <svg class="totop__ring" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="totop__track" cx="24" cy="24" r="21" />
+      <circle class="totop__arc" id="totop-arc" cx="24" cy="24" r="21" />
+    </svg>
+    <span class="totop__arrow" aria-hidden="true">↑</span>
+    <span class="totop__tip">Back to top</span>
+  </a>
+
+  <main>
+    <!-- =====================================================================
+         SECTION 1: HERO (Rounded Bottom Overlapping Section 2 by -2rem)
+         ===================================================================== -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <div class="container hero__grid">
+        <!-- Left Column -->
+        <div class="hero__left">
+          <div class="hero__eyebrow" data-reveal>
+            <span class="dot"></span>
+            <span>Student Learner · Coding × Psychology</span>
+          </div>
+
+          <h1 class="hero__headline" data-reveal data-delay="60">
+            <span class="hero__hi">Hi, I'm <span class="hero__bold-name">Vaibhav Shivade</span>.</span>
+            <span class="hero__prefix">I am a</span>
+          </h1>
+
+          <!-- 3D Perspective Spiral Flip-Pad -->
+          <div
+            class="cal"
+            id="notepad"
+            role="button"
+            tabindex="0"
+            aria-label="Flip role pad"
+            title="Click to flip role"
+            data-reveal
+            data-delay="120"
+          >
+            <div class="cal__rings" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span>
+            </div>
+            <div class="cal__sheet">
+              <span class="cal__role" id="notepad-role">Creative Coder</span>
+              <span class="cal__page mono" id="notepad-page">01 / 05</span>
+            </div>
+          </div>
+
+          <p class="hero__sub" data-reveal data-delay="170">
+            Decoding systems and understanding minds — a curious student blending programming,
+            human psychology, and continuous learning.
+          </p>
+
+          <div class="hero__actions" data-reveal data-delay="220">
+            <button type="button" class="btn-pill btn-pill--primary" data-open-connect>
+              <span>Let's Connect</span>
+              <span class="btn-pill__arrow">→</span>
+            </button>
+            <a href="#projects" class="btn-pill btn-pill--secondary">
+              <span>See my work</span>
+            </a>
+          </div>
+
+          <div class="social-mini-row" data-reveal data-delay="260">
+            <a
+              href="https://www.instagram.com/vaibhav_shivade_?cnvx=ZGlhcnczMHZvNTV1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-mini social-mini--ig"
+              aria-label="Instagram"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a
+              href="https://github.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-mini social-mini--gh"
+              aria-label="GitHub"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Real B&W Portrait + Translucent Watermark + Ability Card -->
+        <div class="hero__right">
+          <div class="fig" id="fig-wrap">
+            <span class="fig__wm" aria-hidden="true">Vaibhav</span>
+            <img
+              src="portrait.jpg"
+              alt="Vaibhav Shivade"
+              class="fig__img"
+              id="hero-portrait"
+            />
+            <img
+              src="portrait.jpg"
+              alt=""
+              aria-hidden="true"
+              class="fig__img fig__img--color"
+              id="hero-portrait-color"
+            />
+            <button type="button" class="fig__card" id="ability-trigger">
+              My ability card
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Bottom Status Hairline Bar -->
+      <div class="hero__bar">
+        <div class="container hero__bar-inner mono">
+          <span>CODING × PSYCHOLOGY × LEARNING</span>
+          <span class="hero__bar-mid">STUDENT BUILDER, INDIA</span>
+          <a href="#works" class="hero__scroll-link">SCROLL TO EXPLORE ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 2: INTERACTIVE ARCHITECTURAL DOORS (#works)
+         4 Arched Fluted Doors on 3D Perspective Wood Floor
+         ===================================================================== -->
+    <section class="doors" id="works" aria-label="Focus Disciplines">
+      <div class="doors__tex" aria-hidden="true"></div>
+
+      <div class="container doors__wrap">
+        <h2 class="paint" id="doors-heading">Magic happens behind the doors</h2>
+
+        <div class="doors__stage">
+          <div class="doors__row" id="doors-row">
+            <!-- Door 1: Coding & Tech -->
+            <a href="door.html?topic=coding" class="unit" data-door="coding">
+              <div class="arch">
+                <div class="arch__interior">
+                  <span class="mono">SYSTEMS &amp; CODE</span>
+                  <strong class="arch__title">Coding &amp; Tech</strong>
+                  <span class="arch__cta">Open Door →</span>
+                </div>
+                <div class="door door--navy">
+                  <div class="door__plate mono">Coding &amp; Tech</div>
+                  <div class="door__flutes" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="door__handle" aria-hidden="true"></div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Door 2: Psychology & Strategy -->
+            <a href="door.html?topic=psychology" class="unit" data-door="psychology">
+              <div class="arch">
+                <div class="arch__interior">
+                  <span class="mono">HUMAN COGNITION</span>
+                  <strong class="arch__title">Psychology</strong>
+                  <span class="arch__cta">Open Door →</span>
+                </div>
+                <div class="door door--plum">
+                  <div class="door__plate mono">Psychology</div>
+                  <div class="door__flutes" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="door__handle" aria-hidden="true"></div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Door 3: Academic & STEM -->
+            <a href="door.html?topic=stem" class="unit" data-door="stem">
+              <div class="arch">
+                <div class="arch__interior">
+                  <span class="mono">CORE FOUNDATIONS</span>
+                  <strong class="arch__title">Physics &amp; Math</strong>
+                  <span class="arch__cta">Open Door →</span>
+                </div>
+                <div class="door door--sage">
+                  <div class="door__plate mono">Physics &amp; Math</div>
+                  <div class="door__flutes" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="door__handle" aria-hidden="true"></div>
+                </div>
+              </div>
+            </a>
+
+            <!-- Door 4: 3D Lab & Projects -->
+            <a href="door.html?topic=projects" class="unit" data-door="projects">
+              <div class="arch">
+                <div class="arch__interior">
+                  <span class="mono">EXPERIMENTS LAB</span>
+                  <strong class="arch__title">Projects &amp; 3D</strong>
+                  <span class="arch__cta">Open Door →</span>
+                </div>
+                <div class="door door--sienna">
+                  <div class="door__plate mono">Projects &amp; 3D</div>
+                  <div class="door__flutes" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="door__handle" aria-hidden="true"></div>
+                </div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3D Perspective Molded Baseboard + Hardwood Plank Floor -->
+      <div class="doors__floor" aria-hidden="true"></div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3: SKILLS MATRIX & PROJECTS SHOWCASE
+         (Includes Smooth Half-Open Pillar Expansion + Clean Project Cards)
+         ===================================================================== -->
+    <section class="section" id="matrix">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-eyebrow">What I know</span>
+            <h2 class="section-heading">Skills &amp; Knowledge Matrix</h2>
+          </div>
+          <p class="section-note">
+            Move your cursor over any pillar to smoothly open its expanded focus view.
+          </p>
+        </div>
+
+        <div class="bento-grid" id="bento-grid">
+          <article class="bento-card surface-card" data-reveal data-pillar tabindex="0">
+            <div class="bento-card__top">
+              <span class="mono bento-card__num">01 / SYSTEMS</span>
+              <span class="bento-card__pill mono">TECH</span>
+            </div>
+            <h3>Coding &amp; Tech</h3>
+            <p>
+              Building responsive web interfaces, interactive 3D scenes, and practical scripts with
+              modern AI and developer tools.
+            </p>
+            <div class="bento-card__expand" aria-hidden="true">
+              <div class="bento-card__expand-inner">
+                <div class="bento-detail">
+                  <span class="mono">IN PRACTICE</span>
+                  <p>
+                    Crafting modular frontend architecture, smooth scroll choreography, Python
+                    utilities, and AI-assisted prototyping.
+                  </p>
+                </div>
+                <div class="bento-detail-meta">
+                  <div>
+                    <span class="mono">STACK</span>
+                    <strong>HTML · CSS · JS · Python</strong>
+                  </div>
+                  <div>
+                    <span class="mono">CRAFT</span>
+                    <strong>Three.js &amp; AI Tools</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ul class="tag-list">
+              <li>HTML &amp; CSS</li>
+              <li>JavaScript</li>
+              <li>Python</li>
+              <li>Three.js</li>
+              <li>AI Tools</li>
+            </ul>
+          </article>
+
+          <article class="bento-card surface-card" data-reveal data-delay="80" data-pillar tabindex="0">
+            <div class="bento-card__top">
+              <span class="mono bento-card__num">02 / COGNITION</span>
+              <span class="bento-card__pill mono">MIND</span>
+            </div>
+            <h3>Psychology &amp; Strategy</h3>
+            <p>
+              Studying human behavior, cognitive biases, attention loops, and how mental models shape
+              clear decision-making.
+            </p>
+            <div class="bento-card__expand" aria-hidden="true">
+              <div class="bento-card__expand-inner">
+                <div class="bento-detail">
+                  <span class="mono">IN PRACTICE</span>
+                  <p>
+                    Applying behavioral insights to focus habits, calm problem-solving under pressure,
+                    and intuitive product design.
+                  </p>
+                </div>
+                <div class="bento-detail-meta">
+                  <div>
+                    <span class="mono">LENS</span>
+                    <strong>Cognitive Biases &amp; Habits</strong>
+                  </div>
+                  <div>
+                    <span class="mono">APPROACH</span>
+                    <strong>Strategic Thinking</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ul class="tag-list">
+              <li>Human Behavior</li>
+              <li>Cognitive Biases</li>
+              <li>Decision-Making</li>
+              <li>Strategic Thinking</li>
+            </ul>
+          </article>
+
+          <article class="bento-card surface-card" data-reveal data-delay="160" data-pillar tabindex="0">
+            <div class="bento-card__top">
+              <span class="mono bento-card__num">03 / FOUNDATIONS</span>
+              <span class="bento-card__pill mono">STEM</span>
+            </div>
+            <h3>Academic &amp; Core Strengths</h3>
+            <p>
+              Grounding technical creativity in Physics, Mathematics, analytical reasoning, and
+              disciplined structured study.
+            </p>
+            <div class="bento-card__expand" aria-hidden="true">
+              <div class="bento-card__expand-inner">
+                <div class="bento-detail">
+                  <span class="mono">IN PRACTICE</span>
+                  <p>
+                    Breaking down quantitative problems from first principles and reinforcing concepts
+                    with active-recall practice.
+                  </p>
+                </div>
+                <div class="bento-detail-meta">
+                  <div>
+                    <span class="mono">SUBJECTS</span>
+                    <strong>Physics &amp; Mathematics</strong>
+                  </div>
+                  <div>
+                    <span class="mono">MINDSET</span>
+                    <strong>First-Principles Rigor</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <ul class="tag-list">
+              <li>Physics</li>
+              <li>Mathematics</li>
+              <li>Analytical Logic</li>
+              <li>First Principles</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <span class="section-eyebrow">Projects &amp; experiments</span>
+            <h2 class="section-heading">Selected Builds &amp; Milestones</h2>
+          </div>
+          <p class="section-note">
+            Click any card to read the concept, question, and stack behind it.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card surface-card" data-reveal data-project="bias-explorer" tabindex="0" role="button">
+            <div class="project-card__meta">
+              <span class="mono">01 · PSYCHOLOGY × WEB</span>
+              <span class="project-card__arrow">↗</span>
+            </div>
+            <h3>Cognitive Bias Field Guide</h3>
+            <p>
+              Interactive mental-model deck mapping framing, anchoring, and confirmation bias with
+              real-world tech and study examples.
+            </p>
+            <ul class="tag-list">
+              <li>JavaScript</li>
+              <li>Psychology</li>
+              <li>Interactive UI</li>
+            </ul>
+          </article>
+
+          <article class="project-card surface-card" data-reveal data-delay="70" data-project="focus-engine" tabindex="0" role="button">
+            <div class="project-card__meta">
+              <span class="mono">02 · PRODUCTIVITY · PYTHON</span>
+              <span class="project-card__arrow">↗</span>
+            </div>
+            <h3>DeepWork Study Tracker</h3>
+            <p>
+              Lightweight focus logger combining spaced-repetition intervals with attention-span
+              reflections for daily study sessions.
+            </p>
+            <ul class="tag-list">
+              <li>Python</li>
+              <li>Behavioral Design</li>
+              <li>Spaced Recall</li>
+            </ul>
+          </article>
+
+          <article class="project-card surface-card" data-reveal data-delay="120" data-project="algo-sandbox" tabindex="0" role="button">
+            <div class="project-card__meta">
+              <span class="mono">03 · ALGORITHMS · STEM</span>
+              <span class="project-card__arrow">↗</span>
+            </div>
+            <h3>Algorithm &amp; Logic Visualizer</h3>
+            <p>
+              Step-by-step interactive sandbox built while studying sorting, recursion trees, and
+              graph traversal from first principles.
+            </p>
+            <ul class="tag-list">
+              <li>HTML / CSS / JS</li>
+              <li>Data Structures</li>
+              <li>Visual Math</li>
+            </ul>
+          </article>
+
+          <article class="project-card surface-card" data-reveal data-delay="180" data-project="mind-lattice" tabindex="0" role="button">
+            <div class="project-card__meta">
+              <span class="mono">04 · 3D WEBGL · MOTION</span>
+              <span class="project-card__arrow">↗</span>
+            </div>
+            <h3>Neural-to-Grid 3D Canvas</h3>
+            <p>
+              Scroll-driven Three.js experiment morphing an organic neural cluster into a structured
+              geometric code-block lattice.
+            </p>
+            <ul class="tag-list">
+              <li>Three.js</li>
+              <li>GSAP ScrollTrigger</li>
+              <li>Lenis</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 4: TIMELINE / "MY STORY" (Sticky Odometer Year + Ambient Wash)
+         ===================================================================== -->
+    <section class="story is-now" id="story" aria-label="My story">
+      <div class="story__amb" id="story-amb" data-ch="0" aria-hidden="true"></div>
+
+      <div class="container story__stage">
+        <!-- Left Sticky Clock & Odometer -->
+        <div class="story__clock">
+          <div class="story__eyebrow">
+            <span class="dot"></span>
+            <span>My story &amp; mindspace</span>
+          </div>
+          <h2 class="story__h">Let's go back in time.</h2>
+
+          <div class="story__yr" id="story-yr" aria-live="polite">
+            <span class="dg"><span class="dg__c" id="dg-0">2</span></span>
+            <span class="dg"><span class="dg__c" id="dg-1">0</span></span>
+            <span class="dg"><span class="dg__c" id="dg-2">2</span></span>
+            <span class="dg"><span class="dg__c" id="dg-3">6</span></span>
+          </div>
+
+          <div class="story__when mono" id="story-when">OCT 2026 — NOW</div>
+
+          <div class="story__meter">
+            <svg class="story__rw" id="story-rw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span class="mono" id="story-count">01 / 05</span>
+            <div class="story__bar">
+              <span id="story-bar-fill"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Vertical Rail + 5 Scroll-Tracked Chapters -->
+        <div class="story__line" id="story-line">
+          <div class="story__rail" aria-hidden="true">
+            <div class="story__tail" id="story-tail"></div>
+            <div class="story__dot" id="story-dot"></div>
+          </div>
+
+          <div class="story__list">
+            <article class="ch on" data-ch="0" data-year="2026" data-when="OCT 2026 — NOW">
+              <span class="ch__date mono">OCT 2026 — NOW</span>
+              <h3>Creative Web &amp; 3D Experiments</h3>
+              <p class="ch__sub">Vaibhav Shivade · Independent Student Builder</p>
+              <ul>
+                <li>Building interactive 3D web experiences with Three.js and scroll choreography.</li>
+                <li>Exploring the intersection of human cognition and clean frontend engineering.</li>
+              </ul>
+            </article>
+
+            <article class="ch" data-ch="1" data-year="2026" data-when="JUN 2026 — PRESENT">
+              <span class="ch__date mono">JUN 2026 — PRESENT</span>
+              <h3>Mastering Data Structures &amp; Algorithms</h3>
+              <p class="ch__sub">Computer Science Foundations · Python &amp; JavaScript</p>
+              <ul>
+                <li>Practicing trees, graphs, recursion, and algorithmic complexity reasoning.</li>
+                <li>Translating abstract logic into visual, testable coding sandboxes.</li>
+              </ul>
+            </article>
+
+            <article class="ch" data-ch="2" data-year="2025" data-when="JAN 2025 — 2026">
+              <span class="ch__date mono">JAN 2025 — 2026</span>
+              <h3>Behavioral Psychology &amp; Strategy</h3>
+              <p class="ch__sub">The Mindspace · Cognitive Models &amp; Biases</p>
+              <ul>
+                <li>Studying cognitive heuristics, attention spans, and strategic thinking.</li>
+                <li>Applying behavioral science to study discipline and interface clarity.</li>
+              </ul>
+            </article>
+
+            <article class="ch" data-ch="3" data-year="2025" data-when="MAY 2025 — DEC 2025">
+              <span class="ch__date mono">MAY 2025 — DEC 2025</span>
+              <h3>Python &amp; AI Tooling Prototypes</h3>
+              <p class="ch__sub">Automation · Productivity &amp; Learning Workflows</p>
+              <ul>
+                <li>Built personal focus timers and spaced-repetition study trackers.</li>
+                <li>Learned rapid AI-assisted prototyping while keeping fundamentals sharp.</li>
+              </ul>
+            </article>
+
+            <article class="ch" data-ch="4" data-year="2024" data-when="2024 — PRESENT">
+              <span class="ch__date mono">2024 — PRESENT</span>
+              <h3>Core Science, Physics &amp; Mathematics</h3>
+              <p class="ch__sub">Academic Track · Entrance &amp; STEM Foundations</p>
+              <ul>
+                <li>Developing strong first-principles intuition across Physics and Mathematics.</li>
+                <li>Practicing daily structured active recall and timed analytical drills.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: ROUNDED-TOP DARK FOOTER (Overlaps Story by -32px)
+         ===================================================================== -->
+    <div class="sfw" id="connect">
+      <footer class="sf">
+        <div class="container">
+          <div class="sf__cta">
+            <div class="sf__status">
+              <span class="sf__pulse" aria-hidden="true"></span>
+              <span class="mono">AVAILABLE FOR COLLABORATION</span>
+            </div>
+
+            <h2 class="sf__h">
+              Want to build or learn?<br />
+              <span>Let's make it happen.</span>
+            </h2>
+
+            <p class="sf__p">
+              “The mind is the original algorithm; code is how we externalize thought.” Always open
+              to student tech builds, creative web experiments, and conversations on coding &amp; psychology.
+            </p>
+
+            <div class="sf__btns">
+              <button type="button" class="btn-pill btn-pill--inv" data-open-connect>
+                <span>Let's Connect</span>
+                <span class="btn-pill__arrow">→</span>
+              </button>
+              <a href="#works" class="btn-pill btn-pill--ghost">
+                <span>See my work</span>
+              </a>
+            </div>
+
+            <div class="social-mini-row social-mini-row--inv">
+              <a
+                href="https://www.instagram.com/vaibhav_shivade_?cnvx=ZGlhcnczMHZvNTV1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-mini social-mini--ig"
+                aria-label="Instagram"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+                </svg>
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-mini social-mini--gh"
+                aria-label="GitHub"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z" />
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="sf__cols">
+            <div class="sf__col">
+              <h4 class="mono">FOCUS</h4>
+              <div class="sf__subgrid">
+                <a href="#matrix">Coding &amp; Tech</a>
+                <a href="#matrix">Psychology &amp; Strategy</a>
+                <a href="#matrix">Physics &amp; Math</a>
+                <a href="#projects">3D WebGL Lab</a>
+              </div>
+            </div>
+
+            <div class="sf__col">
+              <h4 class="mono">NAVIGATE</h4>
+              <a href="#hero">Home</a>
+              <a href="#works">Behind the Doors</a>
+              <a href="#story">My story</a>
+              <a href="#projects">Projects</a>
+            </div>
+
+            <div class="sf__col">
+              <h4 class="mono">CONNECT &amp; STATUS</h4>
+              <a href="mailto:vaibhavshivade1143@gmail.com">Gmail ↗</a>
+              <!-- EDIT HERE: Add your exact GitHub, Telegram, and Instagram handles -->
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
+              <a href="https://www.instagram.com/vaibhav_shivade_?cnvx=ZGlhcnczMHZvNTV1" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+              <span class="sf__time" id="footer-time">Local time · --:--</span>
+            </div>
+          </div>
+
+          <div class="sf__bot">
+            <span>© 2026 Vaibhav Shivade. Designed and built by Vaibhav.</span>
+            <a href="#hero" class="sf__top">Back to top ↑</a>
+          </div>
+        </div>
+
+        <div class="sf__word" aria-hidden="true">VAIBHAV</div>
+      </footer>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       3D HOLOGRAPHIC COLLECTIBLE "MY ABILITY CARD" DIALOG
+       Supports Hover Tilt + Drag Rotation + Double-Click Flip
+       ===================================================================== -->
+  <div class="holo" id="ability-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="ability-title">
+    <div class="holo__backdrop" data-close-ability></div>
+    <button class="holo__close" type="button" data-close-ability>✕ Close</button>
+
+    <div class="holo__stage" id="holo-stage">
+      <div class="holo__card" id="ability-card">
+        <!-- Front Face -->
+        <div class="holo__face holo__face--front">
+          <div class="holo__shine"></div>
+          <div class="holo__top mono">
+            <span>VAIBHAV SHIVADE</span>
+            <span>NO. 001 · STUDENT</span>
+          </div>
+
+          <div class="holo__portrait">
+            <img src="portrait.jpg" alt="Vaibhav Shivade" id="card-portrait" />
+          </div>
+
+          <h2 id="ability-title" class="holo__name">Vaibhav Shivade</h2>
+          <p class="holo__role">Coding × Psychology × STEM</p>
+
+          <div class="holo__stats">
+            <div class="holo__stat"><span>Coding &amp; Web UI</span><strong>90</strong></div>
+            <div class="holo__stat"><span>Psychology &amp; Strategy</span><strong>88</strong></div>
+            <div class="holo__stat"><span>Physics &amp; Mathematics</span><strong>92</strong></div>
+            <div class="holo__stat"><span>3D WebGL &amp; Motion</span><strong>85</strong></div>
+          </div>
+
+          <div class="holo__meta mono">based India · learner mindset · curious builder</div>
+        </div>
+
+        <!-- Back Face (Revealed on Double-Click) -->
+        <div class="holo__face holo__face--back">
+          <div class="holo__shine"></div>
+          <div class="holo__top mono">
+            <span>MINDSPACE CARD</span>
+            <span>BACK FACE</span>
+          </div>
+          <h3 class="holo__back-title">Decoding Systems.<br />Understanding Minds.</h3>
+          <p class="holo__back-p">
+            Driven by first-principles curiosity — combining structured software engineering with
+            cognitive psychology to design clearer tools and experiences.
+          </p>
+          <div class="holo__badges">
+            <span>HTML / CSS / JS</span>
+            <span>Python</span>
+            <span>Three.js</span>
+            <span>Cognitive Science</span>
+            <span>Physics &amp; Math</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="holo__hint mono">HOVER TO TILT · DRAG TO ROTATE · DOUBLE-CLICK TO FLIP</p>
+  </div>
+
+  <!-- =====================================================================
+       PROJECT DETAIL MODAL
+       ===================================================================== -->
+  <div class="modal" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog surface-card">
+      <button class="modal__close" type="button" aria-label="Close project details" data-close-modal>
+        ✕
+      </button>
+      <div class="modal__meta">
+        <span class="mono" id="modal-category">EXPERIMENT</span>
+        <span class="mono muted" id="modal-role">STUDENT BUILD</span>
+      </div>
+      <h2 id="modal-title">Project Title</h2>
+      <p class="modal__summary" id="modal-summary"></p>
+
+      <div class="modal__details">
+        <div class="modal__block">
+          <h4 class="mono">CONCEPT &amp; QUESTION</h4>
+          <p id="modal-challenge"></p>
+        </div>
+        <div class="modal__block">
+          <h4 class="mono">LEARNING &amp; IMPLEMENTATION</h4>
+          <p id="modal-outcome"></p>
+        </div>
+      </div>
+
+      <div class="modal__footer">
+        <ul class="tag-list" id="modal-tags"></ul>
+        <button type="button" class="btn-pill btn-pill--primary" data-close-modal>
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CONNECT HUB MODAL (Gmail, GitHub, Telegram, Instagram)
+       EDIT HERE: Replace the GitHub, Telegram & Instagram URLs with your handles
+       ===================================================================== -->
+  <div class="modal" id="connect-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="connect-modal-title">
+    <div class="modal__backdrop" data-close-connect></div>
+    <div class="modal__dialog surface-card connect-dialog">
+      <button class="modal__close" type="button" aria-label="Close connect modal" data-close-connect>
+        ✕
+      </button>
+
+      <div class="modal__meta">
+        <span class="mono">CONNECT WITH VAIBHAV</span>
+      </div>
+      <h2 id="connect-modal-title">Choose a platform</h2>
+      <p class="modal__summary">
+        Reach out directly via Gmail or connect on any of my platforms below.
+      </p>
+
+      <div class="connect-grid">
+        <!-- 1. Gmail (Working mailto + Web Compose + Copy) -->
+        <div class="connect-item connect-item--gmail">
+          <a href="mailto:vaibhavshivade1143@gmail.com" class="connect-item__main">
+            <span class="connect-item__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="M2 7l10 7 10-7" />
+              </svg>
+            </span>
+            <span class="connect-item__text">
+              <strong>Gmail</strong>
+              <small>vaibhavshivade1143@gmail.com</small>
+            </span>
+            <span class="connect-item__arrow">↗</span>
+          </a>
+          <div class="connect-item__actions">
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=vaibhavshivade1143@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="connect-mini mono"
+            >
+              OPEN GMAIL WEB ↗
+            </a>
+            <button type="button" class="connect-mini mono" id="copy-gmail-btn">
+              COPY ADDRESS
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. GitHub -->
+        <a
+          href="https://github.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="connect-item connect-item__link"
+        >
+          <span class="connect-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.57 2.34 1.12 2.91.85.09-.66.35-1.12.63-1.38-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2z" />
+            </svg>
+          </span>
+          <span class="connect-item__text">
+            <strong>GitHub</strong>
+            <small>Code &amp; open experiments</small>
+          </span>
+          <span class="connect-item__arrow">↗</span>
+        </a>
+
+        <!-- 3. Telegram -->
+        <a
+          href="https://t.me/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="connect-item connect-item__link"
+        >
+          <span class="connect-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M21.5 4.5L2.8 11.7c-.8.3-.8 1.4.1 1.7l4.6 1.5 1.8 5.5c.3.8 1.3.9 1.8.2l2.6-3.1 4.8 3.5c.7.5 1.6.1 1.8-.7L22.5 5.6c.2-.8-.4-1.4-1-1.1z" />
+            </svg>
+          </span>
+          <span class="connect-item__text">
+            <strong>Telegram</strong>
+            <small>Direct chat &amp; quick notes</small>
+          </span>
+          <span class="connect-item__arrow">↗</span>
+        </a>
+
+        <!-- 4. Instagram -->
+        <a
+          href="https://www.instagram.com/vaibhav_shivade_?cnvx=ZGlhcnczMHZvNTV1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="connect-item connect-item__link"
+        >
+          <span class="connect-item__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="connect-item__text">
+            <strong>Instagram</strong>
+            <small>@vaibhav_shivade_</small>
+          </span>
+          <span class="connect-item__arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Door Transition Portal Curtain -->
+  <div class="door-portal" id="door-portal" aria-hidden="true"></div>
+
+  <script src="scene3d.js?v=18"></script>
+  <script src="scroll-engine.js?v=18"></script>
+  <script src="pull-cord.js?v=18"></script>
+  <script src="main.js?v=18"></script>
+</body>
+</html>

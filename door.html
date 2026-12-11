@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vaibhav Shivade — Behind the Door</title>
+  <meta name="description" content="Detailed breakdown behind Vaibhav Shivade's portfolio doors." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Onest:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=16" />
+</head>
+<body class="door-page is-entering">
+  <!-- Hanging Natural Physics Dark Mode Pull-Cord -->
+  <button
+    class="pull-cord"
+    id="pull-cord"
+    type="button"
+    role="switch"
+    aria-checked="false"
+    aria-label="Dark mode (pull the cord)"
+    title="Pull or drag down to switch Light / Dark mode"
+  ></button>
+
+  <!-- Header -->
+  <header class="hdr stuck" id="site-header">
+    <div class="hdr__left">
+      <a href="index.html#works" class="hdr__menu-chip" id="back-to-doors">
+        <span>← BACK TO DOORS</span>
+      </a>
+    </div>
+
+    <div class="hdr__right">
+      <div class="time-pill" aria-label="Local time">
+        <span class="time-pill__muted">Local time</span>
+        <strong id="live-time">--:--</strong>
+        <span class="time-pill__dot">·</span>
+        <span class="time-pill__muted" id="live-date">--</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="door-detail-main">
+    <!-- Door Hero Banner -->
+    <section class="door-hero" id="door-hero">
+      <div class="container">
+        <div class="door-switcher" role="navigation" aria-label="Switch Door">
+          <a href="door.html?topic=coding" class="door-tab" data-topic="coding">01 · Coding &amp; Tech</a>
+          <a href="door.html?topic=psychology" class="door-tab" data-topic="psychology">02 · Psychology</a>
+          <a href="door.html?topic=stem" class="door-tab" data-topic="stem">03 · Physics &amp; Math</a>
+          <a href="door.html?topic=projects" class="door-tab" data-topic="projects">04 · Projects &amp; 3D</a>
+        </div>
+
+        <div class="door-hero__head">
+          <span class="mono door-hero__tag" id="door-tag">DOOR 01 · SYSTEMS</span>
+          <h1 class="door-hero__title" id="door-title">Coding &amp; Tech</h1>
+          <p class="door-hero__lead" id="door-lead"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Structured Information Grid -->
+    <section class="door-body">
+      <div class="container">
+        <div class="door-cards" id="door-cards"></div>
+
+        <div class="door-focus surface-card">
+          <div class="door-focus__col">
+            <span class="mono muted">KEY TOOLS &amp; CONCEPTS</span>
+            <ul class="tag-list" id="door-tags"></ul>
+          </div>
+          <div class="door-focus__col">
+            <span class="mono muted">CURRENT MILESTONE</span>
+            <p id="door-milestone"></p>
+          </div>
+        </div>
+
+        <div class="door-nav-footer">
+          <a href="index.html#works" class="btn-pill btn-pill--secondary">
+            <span>← All 4 Doors</span>
+          </a>
+          <a href="door.html?topic=psychology" class="btn-pill btn-pill--primary" id="door-next-btn">
+            <span id="door-next-label">Next Door: Psychology</span>
+            <span class="btn-pill__arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="pull-cord.js?v=16"></script>
+  <script src="door.js?v=16"></script>
+</body>
+</html>
